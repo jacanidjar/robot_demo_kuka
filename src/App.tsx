@@ -1,23 +1,23 @@
 import { useState, useEffect, useMemo } from 'react'
 import RobotScene from './components/RobotScene'
-import { parseCode, executeStep, CodeLine, RobotState } from './logic/rapidInterpreter'
+import { parseCode, executeStep, CodeLine, RobotState } from './logic/krlInterpreter'
 import { Play, RotateCcw, Pause } from 'lucide-react'
 
-const INITIAL_CODE = `MODULE MainModule
-  CONST robtarget pHome := [[0,0,0],[1,0,0,0],[0,0,0],[9E9,9E9,9E9,9E9,9E9,9E9]];
-  CONST robtarget pPick := [[200,500,300],[0,0,1,0],[0,0,0],[9E9,9E9,9E9,9E9,9E9,9E9]];
-  CONST robtarget pPlace := [[-200,500,300],[0,0,1,0],[0,0,0],[9E9,9E9,9E9,9E9,9E9,9E9]];
+const INITIAL_CODE = `DEF MainProgram()
+  ; [EN] Position declarations / [PT] Declarações de posição
+  DECL E6POS xHome = {X 0, Y 0, Z 0, A 0, B 0, C 0}
+  DECL E6POS xPick = {X 200, Y 500, Z 300, A 0, B 0, C 0}
+  DECL E6POS xPlace = {X -200, Y 500, Z 300, A 0, B 0, C 0}
   
-  PROC main()
-    MoveJ pHome, v1000, z50, tool0;
-    MoveJ pPick, v500, fine, tool0;
-    SetDO gripper, 1; ! Close Gripper
-    MoveJ pHome, v1000, z50, tool0;
-    MoveJ pPlace, v500, fine, tool0;
-    SetDO gripper, 0; ! Open Gripper
-    MoveJ pHome, v1000, z50, tool0;
-  ENDPROC
-ENDMODULE`
+  ; [EN] Main program / [PT] Programa principal
+  PTP xHome
+  PTP xPick
+  SET_DO gripper, TRUE  ; Close Gripper
+  PTP xHome
+  PTP xPlace
+  SET_DO gripper, FALSE ; Open Gripper
+  PTP xHome
+END`
 
 function App() {
     const [code, setCode] = useState(INITIAL_CODE)
@@ -78,8 +78,8 @@ function App() {
             <div className="w-1/3 min-w-[400px] border-r border-[#333] flex flex-col bg-[#1e1e1e]">
                 {/* Header */}
                 <div className="p-3 bg-[#252526] text-gray-300 font-sans text-xs flex justify-between items-center border-b border-[#333]">
-                    <span className="font-bold">MainModule.mod</span>
-                    <span className="text-gray-500">RAPID</span>
+                    <span className="font-bold">MainProgram.src</span>
+                    <span className="text-gray-500">KRL</span>
                 </div>
 
                 {/* Code Editor Area */}
@@ -128,9 +128,9 @@ function App() {
                 <div className="absolute top-4 right-4 bg-black/70 backdrop-blur-sm text-gray-200 text-xs p-3 rounded border border-gray-800 pointer-events-none">
                     <h3 className="font-bold mb-2 text-white">Robot Status</h3>
                     <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-                        <span>Joint 1:</span> <span className="font-mono text-amber-400">{(robotState.joints[0] * 57.29).toFixed(1)}°</span>
-                        <span>Joint 2:</span> <span className="font-mono text-amber-400">{(robotState.joints[1] * 57.29).toFixed(1)}°</span>
-                        <span>Joint 3:</span> <span className="font-mono text-amber-400">{(robotState.joints[2] * 57.29).toFixed(1)}°</span>
+                        <span>Axis 1:</span> <span className="font-mono text-amber-400">{(robotState.joints[0] * 57.29).toFixed(1)}°</span>
+                        <span>Axis 2:</span> <span className="font-mono text-amber-400">{(robotState.joints[1] * 57.29).toFixed(1)}°</span>
+                        <span>Axis 3:</span> <span className="font-mono text-amber-400">{(robotState.joints[2] * 57.29).toFixed(1)}°</span>
                         <span>Gripper:</span> <span className={`font-bold ${robotState.gripperOpen ? 'text-green-400' : 'text-red-400'}`}>{robotState.gripperOpen ? 'OPEN' : 'CLOSED'}</span>
                     </div>
                 </div>

@@ -1,15 +1,15 @@
 # Robot Programming Demo / Demonstração de Programação de Robôs
 
 ## Overview / Visão Geral
-**[EN]** This project is a web-based 3D simulator for industrial ABB robots. It demonstrates the parsing and execution of RAPID code, animating a 6-axis robot arm in a virtual environment. It is designed to showcase programming knowledge and technical skills in industrial automation and web development.
+**[EN]** This project is a web-based 3D simulator for industrial KUKA robots. It demonstrates the parsing and execution of KRL (KUKA Robot Language) code, animating a 6-axis robot arm in a virtual environment. It is designed to showcase programming knowledge and technical skills in industrial automation and web development.
 
-**[PT]** Este projeto é um simulador 3D baseada em web para robôs industriais ABB. Ele demonstra a interpretação e execução de código RAPID, animando um braço robótico de 6 eixos em um ambiente virtual. Foi projetado para demonstrar conhecimentos de programação e habilidades técnicas em automação industrial e desenvolvimento web.
+**[PT]** Este projeto é um simulador 3D baseado em web para robôs industriais KUKA. Ele demonstra a interpretação e execução de código KRL (KUKA Robot Language), animando um braço robótico de 6 eixos em um ambiente virtual. Foi projetado para demonstrar conhecimentos de programação e habilidades técnicas em automação industrial e desenvolvimento web.
 
 ## Features / Funcionalidades
-- **[EN]** Real-time RAPID code parsing.
-- **[PT]** Interpretação de código RAPID em tempo real.
-- **[EN]** 3D Visualization of a 6-axis robot.
-- **[PT]** Visualização 3D de um robô de 6 eixos.
+- **[EN]** Real-time KRL code parsing.
+- **[PT]** Interpretação de código KRL em tempo real.
+- **[EN]** 3D Visualization of a 6-axis KUKA robot.
+- **[PT]** Visualização 3D de um robô KUKA de 6 eixos.
 - **[EN]** Step-by-step program execution.
 - **[PT]** Execução de programa passo-a-passo.
 

@@ -11,8 +11,8 @@ const UPPER_ARM_Length = 1.2
 const FORE_ARM_Length = 1.0
 
 interface RobotArmProps {
-    // [EN] J1-J6 angles in radians
-    // [PT] Ângulos J1-J6 em radianos
+    // [EN] A1-A6 angles in radians
+    // [PT] Ângulos A1-A6 em radianos
     joints: number[];
 }
 
